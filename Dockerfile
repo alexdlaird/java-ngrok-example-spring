@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
-RUN apt-get update
-RUN apt-get install -y curl openjdk-21-jre-headless
+RUN apt-get update \
+      && apt-get install -y curl openjdk-21-jre-headless
 RUN curl -sSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc \
       | tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null \
       && echo "deb https://ngrok-agent.s3.amazonaws.com buster main" \
